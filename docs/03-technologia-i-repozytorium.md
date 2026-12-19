@@ -7,7 +7,7 @@ Dokument zawiera informacje o wybranej technologii wytwórczej, potwierdzenie ut
 | Obszar | Wybór |
 |---|---|
 | Język programowania | *do ustalenia* |
-| Środowisko wytwórcze (IDE) | *do ustalenia* |
+| Środowisko wytwórcze (IDE) | **Zed** |
 | Kontrola wersji | **Git** |
 | Hosting repozytorium | **GitHub** |
 | Dokumentacja | **Markdown** w repozytorium (katalog `docs/`) |
@@ -69,8 +69,6 @@ tor/
     └── img/
 ```
 
-Zrzut ekranu ze środowiska wytwórczego z otwartym projektem:
+Zrzut ekranu ze środowiska wytwórczego (Zed) z otwartym projektem na gałęzi `main`:
 
-![Projekt otwarty w środowisku wytwórczym](img/srodowisko-wytworcze.png)
-
-> *Do uzupełnienia: zrzut ekranu środowiska wytwórczego z otwartym projektem zapisany jako `docs/img/srodowisko-wytworcze.png`.*
+![Projekt otwarty w środowisku wytwórczym Zed](img/srodowisko-wytworcze.png)
