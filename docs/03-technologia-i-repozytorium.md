@@ -43,8 +43,6 @@ Zrzut ekranu strony repozytorium:
 
 ![Repozytorium projektu w serwisie GitHub](img/repozytorium-github.png)
 
-> *Do uzupełnienia: zrzut ekranu strony https://github.com/abno525/tor zapisany jako `docs/img/repozytorium-github.png`.*
-
 ## 3.3. Dane dostępowe dla prowadzącego
 
 Prowadzący zostaje dodany do repozytorium jako współpracownik (*collaborator*) z uprawnieniami do odczytu.
