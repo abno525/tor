@@ -41,21 +41,19 @@ Zrzut ekranu strony repozytorium:
 
 ## 3.3. Dane dostępowe dla prowadzącego
 
-Prowadzący zostaje dodany do repozytorium jako współpracownik (*collaborator*) z uprawnieniami do odczytu.
+Prowadzący został zaproszony do repozytorium jako współpracownik (*collaborator*). Repozytorium jest publiczne, więc jego zawartość jest dostępna do odczytu również bez akceptacji zaproszenia.
 
 | Pole | Wartość |
 |---|---|
 | Serwis | GitHub |
 | Repozytorium | <https://github.com/abno525/tor> |
-| Prowadzący | Łukasz Laszko (`lukasz.laszko@wat.edu.pl`) |
-| Rola | **Read** (odpowiednik roli *Reporter* w GitLab) |
-| Sposób nadania dostępu | *Settings → Collaborators → Add people* — zaproszenie wysłane na adres e-mail prowadzącego |
+| Prowadzący | Łukasz Laszko (konto GitHub `LukaszLaszko-dev`) |
+| Rola | *Collaborator* |
+| Sposób nadania dostępu | *Settings → Collaborators → Add people* — zaproszenie oczekuje na akceptację (*Pending Invite*) |
 
 Zrzut ekranu potwierdzający wysłanie zaproszenia:
 
 ![Dodanie prowadzącego do repozytorium](img/dostep-prowadzacy.png)
-
-> *Do uzupełnienia: zrzut ekranu z zakładki Settings → Collaborators zapisany jako `docs/img/dostep-prowadzacy.png`.*
 
 ## 3.4. Potwierdzenie utworzenia projektu w środowisku wytwórczym
 
