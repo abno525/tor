@@ -12,6 +12,25 @@ Dokument zawiera informacje o wybranej technologii wytwórczej, potwierdzenie ut
 | Hosting repozytorium | **GitHub** |
 | Dokumentacja | **Markdown** w repozytorium (katalog `docs/`) |
 
+### Zakres implementacji
+
+Projekt realizuje uproszczoną wersję protokołu w minimalnej konfiguracji: **jeden klient, trzy węzły (wejściowy, środkowy, wyjściowy) i jeden serwer docelowy**. Wszystkie elementy uruchamiane są na **jednym komputerze** jako osobne procesy nasłuchujące na różnych portach interfejsu lokalnego (`127.0.0.1`):
+
+| Proces | Rola | Port (przykładowy) |
+|---|---|---|
+| Klient | Buduje obwód i wysyła wiadomości | — |
+| Węzeł 1 | Węzeł wejściowy | 9001 |
+| Węzeł 2 | Węzeł środkowy | 9002 |
+| Węzeł 3 | Węzeł wyjściowy | 9003 |
+| Serwer | Serwer docelowy — odbiera wiadomości i odpowiada | 8000 |
+
+```
+              jeden komputer (127.0.0.1)
+Klient ───▶ Węzeł 1 ───▶ Węzeł 2 ───▶ Węzeł 3 ───▶ Serwer
+            :9001        :9002        :9003        :8000
+       3 warstwy   2 warstwy    1 warstwa    tekst jawny
+```
+
 ### Wymagania wobec technologii implementacji
 
 Niezależnie od wybranego języka, technologia implementacji musi zapewniać:
