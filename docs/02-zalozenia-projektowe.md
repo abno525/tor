@@ -6,19 +6,20 @@ Projekt ma charakter dydaktyczny — jego celem jest pokazanie zasady działania
 
 ## Konfiguracja docelowa
 
-Sieć składa się z pięciu komputerów (po jednym na każdą rolę):
+Cała sieć uruchamiana jest na **jednym komputerze**. Każdy element to osobny proces nasłuchujący na własnym porcie interfejsu lokalnego (`127.0.0.1`):
 
-| Komputer | Rola |
-|---|---|
-| PC 1 | **Klient** — buduje obwód i wysyła wiadomości |
-| PC 2 | **Węzeł 1 (wejściowy)** |
-| PC 3 | **Węzeł 2 (środkowy)** |
-| PC 4 | **Węzeł 3 (wyjściowy)** |
-| PC 5 | **Serwer docelowy** — odbiera wiadomości i odpowiada |
+| Proces | Rola | Port (przykładowy) |
+|---|---|---|
+| Klient | Buduje obwód i wysyła wiadomości | — |
+| Węzeł 1 | Węzeł wejściowy | 9001 |
+| Węzeł 2 | Węzeł środkowy | 9002 |
+| Węzeł 3 | Węzeł wyjściowy | 9003 |
+| Serwer | Serwer docelowy — odbiera wiadomości i odpowiada | 8000 |
 
 ```
-PC 1        PC 2         PC 3         PC 4         PC 5
+              jeden komputer (127.0.0.1)
 Klient ───▶ Węzeł 1 ───▶ Węzeł 2 ───▶ Węzeł 3 ───▶ Serwer
+            :9001        :9002        :9003        :8000
        3 warstwy   2 warstwy    1 warstwa    tekst jawny
 ```
 
@@ -41,10 +42,10 @@ Klient ───▶ Węzeł 1 ───▶ Węzeł 2 ───▶ Węzeł 3 ─�
 
 | ID | Wymaganie |
 |---|---|
-| WN-1 | Żaden węzeł nie zna jednocześnie adresu klienta i adresu serwera docelowego. |
+| WN-1 | Każdy węzeł zna tylko poprzedni i następny element obwodu; żaden węzeł nie zna jednocześnie klienta i serwera docelowego. |
 | WN-2 | Węzły 1 i 2 nie widzą treści wiadomości (widzą tylko dane zaszyfrowane). |
 | WN-3 | Dane przesyłane są w komórkach o stałym rozmiarze. |
-| WN-4 | Każdy element (klient, węzeł, serwer) uruchamiany jest jako osobny program z adresem i portem podawanym w konfiguracji. |
+| WN-4 | Każdy element (klient, węzeł, serwer) uruchamiany jest jako osobny proces z portem podawanym w konfiguracji. |
 | WN-5 | Działanie programu można prześledzić w logach (np. który węzeł przekazał komórkę i dokąd). |
 
 ## 2.2. Założenia w stosunku do protokołu
@@ -55,16 +56,17 @@ Klient ───▶ Węzeł 1 ───▶ Węzeł 2 ───▶ Węzeł 3 ─�
 4. **Szyfrowanie symetryczne.** Warstwy cebuli szyfrowane są szyfrem symetrycznym (np. AES w trybie CTR).
 5. **Transport TCP.** Połączenia między wszystkimi elementami to zwykłe połączenia TCP.
 6. **Jeden obwód.** Klient utrzymuje jeden obwód na raz.
-7. **Sieć lokalna.** Komputery znajdują się w jednej sieci i widzą się nawzajem bez NAT ani zapory.
+7. **Jeden komputer.** Wszystkie procesy działają na jednym komputerze i komunikują się przez interfejs lokalny (`127.0.0.1`); poszczególne elementy rozróżniane są numerem portu.
 8. **Przeciwnik.** Zakłada się obserwatora pojedynczego łącza lub pojedynczego węzła; ochrona przed silniejszym przeciwnikiem nie jest celem projektu.
 
 ## 2.3. Ograniczenia protokołu
 
-1. **Brak anonimowości w praktyce.** Przy jednym kliencie i stałej trasie każdy obserwator wie, kto korzysta z sieci — projekt pokazuje mechanizm, a nie zapewnia realnej anonimowości.
+1. **Brak anonimowości w praktyce.** Wszystkie elementy działają na jednym komputerze pod tym samym adresem IP, a trasa jest stała — projekt pokazuje mechanizm, a nie zapewnia realnej anonimowości. Ukrywanie „adresów” sprowadza się do tego, że węzeł zna tylko porty sąsiednich elementów.
 2. **Brak TLS między węzłami.** Łącza nie są dodatkowo szyfrowane, więc nagłówki komórek (np. identyfikator obwodu) są widoczne.
 3. **Brak ochrony przed korelacją czasową.** Obserwator łącza klienta i łącza serwera może powiązać ruch po czasie i rozmiarze.
 4. **Węzeł wyjściowy widzi treść.** Między węzłem 3 a serwerem wiadomość jest przesyłana jawnie.
-5. **Brak odporności na awarie.** Awaria dowolnego komputera przerywa działanie całego obwodu; nie ma węzłów zapasowych.
-6. **Uproszczona integralność.** Wykrywanie modyfikacji komórek jest uproszczone lub pominięte.
-7. **Pominięte elementy pełnego Tora:** serwery katalogowe, wybór ścieżki, wiele obwodów i strumieni, kontrola przepływu, usługi cebulowe (`.onion`), mosty i transporty wtykowe, obsługa SOCKS i DNS.
-8. **Wydajność.** Projekt nie jest optymalizowany pod kątem przepustowości ani opóźnień.
+5. **Brak odporności na awarie.** Zatrzymanie dowolnego procesu przerywa działanie całego obwodu; nie ma węzłów zapasowych.
+6. **Brak rzeczywistej sieci.** Ruch nie opuszcza komputera, więc opóźnienia i zachowanie połączeń nie odpowiadają działaniu w prawdziwej sieci.
+7. **Uproszczona integralność.** Wykrywanie modyfikacji komórek jest uproszczone lub pominięte.
+8. **Pominięte elementy pełnego Tora:** serwery katalogowe, wybór ścieżki, wiele obwodów i strumieni, kontrola przepływu, usługi cebulowe (`.onion`), mosty i transporty wtykowe, obsługa SOCKS i DNS.
+9. **Wydajność.** Projekt nie jest optymalizowany pod kątem przepustowości ani opóźnień.

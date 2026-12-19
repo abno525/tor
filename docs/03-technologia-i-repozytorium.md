@@ -18,7 +18,7 @@ Niezależnie od wybranego języka, technologia implementacji musi zapewniać:
 
 - obsługę gniazd TCP (klient i serwer),
 - gotową bibliotekę kryptograficzną z wymianą kluczy Diffiego–Hellmana (np. X25519) i szyfrem symetrycznym (np. AES),
-- możliwość uruchomienia programu na każdym z pięciu komputerów.
+- możliwość uruchomienia kilku procesów (klient, trzy węzły, serwer) jednocześnie na jednym komputerze.
 
 ## 3.2. Potwierdzenie utworzenia repozytorium projektu
 
