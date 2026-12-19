@@ -1,0 +1,15 @@
+[package]
+name = "tor-sim"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+aes = "0.9.4"
+ctr = "0.10.1"
+getrandom = "0.4.4"
+hkdf = "0.13.0"
+hmac = "0.13.0"
+ratatui = "0.30.2"
+sha1 = "0.11.0"
+sha2 = "0.11.3"
+x25519-dalek = { version = "3.0.0", features = ["static_secrets"] }
