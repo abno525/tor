@@ -4,28 +4,24 @@ Dokument zawiera informacje o wybranej technologii wytwórczej, potwierdzenie ut
 
 ## 3.1. Wybór technologii wytwórczej
 
-| Obszar | Wybór | Uzasadnienie |
-|---|---|---|
-| Język programowania | **Python 3.12** | Czytelna składnia, szybkie prototypowanie protokołu, bogata biblioteka standardowa do obsługi sieci. |
-| Obsługa sieci | **`asyncio`** (biblioteka standardowa) | Asynchroniczna obsługa wielu połączeń TCP i obwodów jednocześnie w jednym procesie, bez wielowątkowości. |
-| Szyfrowanie łączy | **`ssl`** (biblioteka standardowa, OpenSSL) | Zestawianie połączeń TLS między klientem a przekaźnikami. |
-| Kryptografia | **`cryptography`** (PyCA) | Gotowe, audytowane implementacje X25519 (uzgadnianie kluczy ntor), Ed25519 (tożsamość), AES-128-CTR (warstwy cebuli), HMAC-SHA256 i HKDF. |
-| Format komórek | **`struct`** (biblioteka standardowa) | Serializacja komórek o stałym rozmiarze do postaci binarnej. |
-| Testy | **`pytest`**, `pytest-asyncio` | Testy jednostkowe (format komórek, kryptografia) i integracyjne (budowa obwodu na lokalnej sieci przekaźników). |
-| Jakość kodu | **`ruff`**, **`mypy`** | Linter/formatter oraz statyczna kontrola typów. |
-| Środowisko wytwórcze (IDE) | **Visual Studio Code** z rozszerzeniem Python | Debugowanie kodu asynchronicznego, integracja z Git. |
-| Kontrola wersji | **Git**, hosting **GitHub** | Repozytorium projektu, historia zmian, zgłaszanie błędów (Issues). |
-| Środowisko testowe sieci | **Docker Compose** | Uruchamianie wielu przekaźników, serwera katalogowego i klienta jako osobnych kontenerów na jednej maszynie. |
+| Obszar | Wybór |
+|---|---|
+| Język programowania | *do ustalenia* |
+| Środowisko wytwórcze (IDE) | *do ustalenia* |
+| Kontrola wersji | **Git** |
+| Hosting repozytorium | **GitHub** |
+| Dokumentacja | **Markdown** w repozytorium (katalog `docs/`) |
 
-### Uzasadnienie wyboru
+### Wymagania wobec technologii implementacji
 
-Celem projektu jest implementacja i demonstracja działania protokołu, a nie osiągnięcie wydajności produkcyjnej implementacji Tora (napisanej w C, a obecnie przepisywanej w Rust jako *Arti*). Python pozwala skupić się na logice protokołu — budowie obwodów, szyfrowaniu warstwowym i obsłudze komórek — przy zachowaniu czytelności kodu. Wykorzystanie biblioteki `cryptography` zamiast własnych implementacji prymitywów kryptograficznych eliminuje ryzyko błędów w tej warstwie.
+Niezależnie od wybranego języka, technologia implementacji musi zapewniać:
 
-Rozważane alternatywy:
-
-- **Rust** — wysoka wydajność i bezpieczeństwo pamięci, ale znacznie dłuższy czas wytwarzania;
-- **Go** — dobra obsługa współbieżności (gorutyny), lecz mniejsze doświadczenie zespołu z tym językiem;
-- **C** — zgodność z oryginalną implementacją, ale wysokie ryzyko błędów zarządzania pamięcią.
+- obsługę wielu równoczesnych połączeń TCP (programowanie asynchroniczne lub wielowątkowe),
+- obsługę połączeń TLS,
+- dostęp do sprawdzonych implementacji prymitywów kryptograficznych wymaganych przez protokół: X25519 (uzgadnianie kluczy ntor), Ed25519 (tożsamość przekaźników i usług cebulowych), AES-128-CTR (warstwy szyfrowania), SHA-1/SHA-256, HMAC i HKDF — bez potrzeby implementowania ich samodzielnie,
+- precyzyjną kontrolę nad binarnym formatem danych (komórki o stałym rozmiarze),
+- możliwość pisania testów jednostkowych i integracyjnych,
+- możliwość uruchomienia wielu instancji (klient, przekaźniki, serwer katalogowy) na jednej maszynie w celach testowych.
 
 ## 3.2. Potwierdzenie utworzenia repozytorium projektu
 
@@ -63,34 +59,20 @@ Zrzut ekranu potwierdzający wysłanie zaproszenia:
 
 ## 3.4. Potwierdzenie utworzenia projektu w środowisku wytwórczym
 
-W repozytorium utworzono szkielet projektu:
+W repozytorium utworzono pusty projekt zawierający dokumentację projektową:
 
 ```
 tor/
 ├── README.md
-├── pyproject.toml          # konfiguracja projektu i zależności
-├── docs/                   # dokumentacja projektowa
-│   ├── 01-wstep.md
-│   ├── 02-zalozenia-projektowe.md
-│   └── 03-technologia-i-repozytorium.md
-├── src/
-│   └── tor/
-│       └── __init__.py     # pakiet implementacji protokołu
-└── tests/
-    └── test_smoke.py       # test potwierdzający poprawność konfiguracji
+└── docs/
+    ├── 01-wstep.md
+    ├── 02-zalozenia-projektowe.md
+    ├── 03-technologia-i-repozytorium.md
+    └── img/
 ```
 
-Uruchomienie pustego projektu i testów:
-
-```bash
-python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -e ".[dev]"
-pytest
-```
-
-Zrzut ekranu ze środowiska wytwórczego (Visual Studio Code z otwartym projektem i wynikiem testów):
+Zrzut ekranu ze środowiska wytwórczego z otwartym projektem:
 
 ![Projekt otwarty w środowisku wytwórczym](img/srodowisko-wytworcze.png)
 
-> *Do uzupełnienia: zrzut ekranu VS Code z otwartym projektem i wynikiem `pytest` zapisany jako `docs/img/srodowisko-wytworcze.png`.*
+> *Do uzupełnienia: zrzut ekranu środowiska wytwórczego z otwartym projektem zapisany jako `docs/img/srodowisko-wytworcze.png`.*
