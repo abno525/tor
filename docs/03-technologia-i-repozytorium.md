@@ -16,12 +16,9 @@ Dokument zawiera informacje o wybranej technologii wytwórczej, potwierdzenie ut
 
 Niezależnie od wybranego języka, technologia implementacji musi zapewniać:
 
-- obsługę wielu równoczesnych połączeń TCP (programowanie asynchroniczne lub wielowątkowe),
-- obsługę połączeń TLS,
-- dostęp do sprawdzonych implementacji prymitywów kryptograficznych wymaganych przez protokół: X25519 (uzgadnianie kluczy ntor), Ed25519 (tożsamość przekaźników i usług cebulowych), AES-128-CTR (warstwy szyfrowania), SHA-1/SHA-256, HMAC i HKDF — bez potrzeby implementowania ich samodzielnie,
-- precyzyjną kontrolę nad binarnym formatem danych (komórki o stałym rozmiarze),
-- możliwość pisania testów jednostkowych i integracyjnych,
-- możliwość uruchomienia wielu instancji (klient, przekaźniki, serwer katalogowy) na jednej maszynie w celach testowych.
+- obsługę gniazd TCP (klient i serwer),
+- gotową bibliotekę kryptograficzną z wymianą kluczy Diffiego–Hellmana (np. X25519) i szyfrem symetrycznym (np. AES),
+- możliwość uruchomienia programu na każdym z pięciu komputerów.
 
 ## 3.2. Potwierdzenie utworzenia repozytorium projektu
 
