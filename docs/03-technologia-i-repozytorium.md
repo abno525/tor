@@ -6,7 +6,7 @@ Dokument zawiera informacje o wybranej technologii wytwórczej, potwierdzenie ut
 
 | Obszar | Wybór |
 |---|---|
-| Język programowania | *do ustalenia* |
+| Język programowania | **Rust** |
 | Środowisko wytwórcze (IDE) | **Zed** |
 | Kontrola wersji | **Git** |
 | Hosting repozytorium | **GitHub** |
